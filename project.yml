@@ -1,0 +1,22 @@
+name: Voxel
+options:
+  bundleIdPrefix: com.voxel
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Voxel:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    settings:
+      base:
+        INFOPLIST_FILE: App/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.voxel.ios
+        SWIFT_OBJC_BRIDGING_HEADER: App/Bridging-Header.h
+        LIBRARY_SEARCH_PATHS: $(SRCROOT)/RustLib/target/aarch64-apple-ios/release
+        OTHER_LDFLAGS: -lrustlib
+        ENABLE_BITCODE: NO
+    dependencies:
+      - framework: RustLib/target/aarch64-apple-ios/release/librustlib.a
+        embed: false
